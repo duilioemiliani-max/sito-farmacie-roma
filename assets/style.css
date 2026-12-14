@@ -333,3 +333,8 @@ nav a.nav-app{color:var(--brand);font-weight:700}
 body.has-appbar .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 body.has-appbar footer{padding-bottom:170px}
 @media(min-width:821px){.appbar{display:none}body.has-appbar .fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+.avviso-top{background:color-mix(in srgb,var(--sanluca) 16%,var(--surface));border-bottom:1px solid color-mix(in srgb,var(--sanluca) 45%,var(--line))}
+.avviso-top .wrap{display:flex;align-items:flex-start;gap:12px;padding-top:12px;padding-bottom:12px}
+.avviso-top p{margin:0;flex:1;font-size:16px;line-height:1.5}
+.avviso-x{flex:none;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:0 4px;min-width:36px;min-height:36px}
+.avviso-x:hover{color:var(--ink)}
