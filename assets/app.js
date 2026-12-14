@@ -327,3 +327,20 @@
   b.querySelector('.appbar-x').onclick=function(){set(KB);b.remove();document.body.classList.remove('has-appbar')};
   document.body.appendChild(b);document.body.classList.add('has-appbar');
 })();
+
+/* Avviso Fidelity Card (Emiliani e San Luca): visibile fino al 31 gennaio 2027, poi sparisce da solo */
+(function(){
+  var FINE='2027-01-31',K='avviso-fidelity-2026';
+  var oggi;try{oggi=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome'}).format(new Date())}catch(e){oggi=new Date().toISOString().slice(0,10)}
+  if(oggi>FINE)return;
+  try{if(localStorage.getItem(K))return}catch(e){}
+  var h=document.querySelector('header');if(!h)return;
+  var chiusa=oggi>'2026-12-31';
+  var a=document.createElement('div');a.className='avviso-top';a.setAttribute('role','region');a.setAttribute('aria-label','Avviso Fidelity Card');
+  a.innerHTML='<div class="wrap"><p><b>Fidelity Card – Farmacia Emiliani e Farmacia San Luca.</b> '+
+    (chiusa?'La raccolta punti si è chiusa il 31 dicembre. ':'La raccolta punti si chiude il <b>31 dicembre</b>. ')+
+    'Fino al <b>31 gennaio</b> puoi convertire i tuoi punti in buoni spesa da 5, 10, 15 o 20 €: chiedi al banco!</p>'+
+    '<button type="button" class="avviso-x" aria-label="Chiudi avviso">×</button></div>';
+  a.querySelector('.avviso-x').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}a.remove()};
+  h.insertAdjacentElement('afterend',a);
+})();
